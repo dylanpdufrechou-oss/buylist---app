@@ -1,5 +1,15 @@
 # Video Game Buylist Website
 
+**Retired (preview redirect).** Every path and HTTP method returns `308` to `https://www.ibuy-games.com/`. The running server does not open SQLite or Postgres. Historical schema, init, and export scripts remain in the repository for archival reference.
+
+Verify locally, with no `DATABASE_URL`:
+
+```bash
+npm run verify:redirect
+```
+
+The sections below describe the archived buylist and are not served by this branch.
+
 A simple website to publish your buylist, let customers submit selected games with quantities, and let you manage prices/titles without editing code.
 
 ## Features

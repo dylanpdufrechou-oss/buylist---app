@@ -1,3 +1,30 @@
+// Retirement redirect. This runs before any database client is loaded so a
+// Vercel preview never opens Postgres, even when DATABASE_URL is set.
+// Schema, init, and request handlers below stay in the repo for archival
+// reference and are not executed.
+const retirementExpress = require('express');
+
+const RETIREMENT_REDIRECT_URL = 'https://www.ibuy-games.com/';
+const retirementApp = retirementExpress();
+const retirementPort = Number(process.env.PORT || 3000);
+const retirementIsVercel = process.env.VERCEL === '1';
+
+retirementApp.use((req, res) => {
+  req.resume();
+  res.redirect(308, RETIREMENT_REDIRECT_URL);
+});
+
+if (!retirementIsVercel) {
+  retirementApp.listen(retirementPort, () => {
+    console.log(`Retired buylist redirect listening on http://localhost:${retirementPort}`);
+  });
+}
+
+module.exports = retirementApp;
+return;
+
+// LEGACY APPLICATION — NOT EXECUTED.
+// Historical buylist server kept for archival reference.
 require('dotenv').config();
 const express = require('express');
 const path = require('path');
