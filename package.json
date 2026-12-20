@@ -7,7 +7,8 @@
     "start": "node server.js",
     "dev": "node server.js",
     "db:init:postgres": "node scripts/db-init-postgres.js",
-    "db:migrate:postgres": "node scripts/migrate-sqlite-to-postgres.js"
+    "db:migrate:postgres": "node scripts/migrate-sqlite-to-postgres.js",
+    "verify:redirect": "node scripts/verify-retirement-redirect.js"
   },
   "dependencies": {
     "better-sqlite3": "^11.8.1",
